@@ -1,0 +1,50 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4">Ajouter un film</h2>
+
+  <div class="row g-2 mb-4">
+    <div class="col-md-3">
+      <input type="text" class="form-control" [(ngModel)]="newName" placeholder="Titre">
+    </div>
+
+    <div class="col-md-3">
+      <input type="text" class="form-control" [(ngModel)]="newDirector" placeholder="Réalisateur">
+    </div>
+
+    <div class="col-md-2">
+      <input type="number" class="form-control" [(ngModel)]="newYear" placeholder="Année">
+    </div>
+
+    <div class="col-md-2">
+      <button class="btn btn-primary w-100" (click)="addFilm()">Ajouter</button>
+    </div>
+  </div>
+
+  <ul class="list-group">
+    <li *ngFor="let film of films" class="list-group-item">
+      <strong>{{film.name}}</strong> ({{film.year}}) — {{film.director}}
+      <button (click)="deleteFilm(film.id!)">Delete</button>
+      <button (click)="editFilm(film)">Edit</button>
+    </li>
+  </ul>
+
+</div>
+<div *ngIf="editingFilm" class="mt-4">
+  <h2 class="mb-4">Modifier le film</h2>
+  <div class="row g-2 mb-4">
+    <div class="col-md-3">
+      <input type="text" class="form-control" [(ngModel)]="editName" placeholder="Titre">
+    </div>
+
+    <div class="col-md-3">
+      <input type="text" class="form-control" [(ngModel)]="editDirector" placeholder="Réalisateur">
+    </div>
+
+    <div class="col-md-2">
+      <input type="number" class="form-control" [(ngModel)]="editYear" placeholder="Année">
+    </div>
+
+    <div class="col-md-2">
+      <button class="btn btn-success w-100" (click)="saveEdit()">Enregistrer</button>
+    </div>
+  </div>    
